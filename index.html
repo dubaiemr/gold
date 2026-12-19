@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الذهب</title>
+<meta name="claude:search" content="حاسبة ذهب بالعربي مع سجل حسبات محفوظة، لعيارات 18 و21 و22 و24 في شاشة وحدة. يدخل المستخدم سعر غرام العيار المختار ووزن القطعة ونسبة الضريبة، ويكتب إما مصنعية الغرام أو السعر النهائي فتنحسب الثانية تلقائياً، ثم يظهر تقييم المصنعية من جيد إلى غالي جداً. تصميم ذهبي غامق بنقوش عربية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a2908;--deep:#241805;--gold:#e2bd6a;--lite:#f8ecc9;--mute:#cdb68a;--line:rgba(226,189,106,.35);--good:#7fd18b;--ok:#f2cf5b;--high:#f0964a;--bad:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--lite);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;min-height:100vh;
+background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e2bd6a' stroke-width='1' opacity='.22'><rect x='42' y='42' width='36' height='36'/><rect x='42' y='42' width='36' height='36' transform='rotate(45 60 60)'/><circle cx='60' cy='60' r='9'/><circle cx='60' cy='60' r='30'/><path d='M0 0q30 10 30 30t30 30M120 0q-30 10-30 30t-30 30M0 120q30-10 30-30t30-30M120 120q-30-10-30-30t-30-30'/><path d='M60 0q-8 10 0 18q8-8 0-18M60 120q-8-10 0-18q8 8 0 18M0 60q10-8 18 0q-8 8-18 0M120 60q-10-8-18 0q8 8 18 0'/></g></svg>"),radial-gradient(ellipse at 50% 0%,#6b4d12 0%,var(--bg) 55%,#1d1404 100%);background-attachment:fixed}
+input,button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+html,body{height:100%}body{overflow:hidden}main{max-width:620px;height:100dvh;margin:0 auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
+.card{background:linear-gradient(180deg,rgba(36,24,5,.92),rgba(29,20,4,.95));border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,236,180,.08)}
+.lbl{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.k button{min-height:38px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--lite);cursor:pointer;line-height:1.1}
+.k button b{font-size:16px}
+.k button[aria-pressed=true]{background:linear-gradient(180deg,#f3d891,#c99a3c);color:#241805;border-color:#f3d891}
+.k button[aria-pressed=true] small{color:#4a350b}
+.grid{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:8px}
+.f{position:relative}
+.f input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--lite);padding:0 10px 0 38px;font-size:17px;direction:ltr;text-align:right}
+.f input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.f i{position:absolute;left:8px;bottom:12px;font-style:normal;color:var(--mute);font-size:12px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 0;opacity:.6}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.swap{color:var(--gold);font-size:20px;padding-bottom:10px}
+.link .f input{font-size:20px;font-weight:700}
+.link .on input{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+
+</style>
+<main>
+<div class="card">
+<style>
+.bar{display:flex;gap:6px;margin-bottom:8px}
+.bar input{flex:1;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--lite);padding:0 10px;font-size:16px}
+.bar input:focus,.bar button:focus-visible,.k button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.bar button{flex:none;height:40px;min-width:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--lite);font-weight:700;font-size:14px;cursor:pointer}
+#save{background:linear-gradient(180deg,#f3d891,#c99a3c);color:#241805;border-color:#f3d891}
+#clr{background:#6d1a2a;border-color:#9b2c40;color:#f8e3e6}
+#hist b{color:var(--gold)}
+.toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#f3d891;color:#241805;font-weight:700;padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+<div class="bar"><input id="nm" placeholder="اسم القطعة (اختياري)" autocomplete="off"><button type="button" id="save">حفظ</button><button type="button" id="clr">مسح</button><button type="button" id="hist">السجل <b id="hc">0</b></button></div>
+<div class="k" id="kar"></div>
+<div class="grid">
+<div class="f"><label class="lbl" for="p24" id="plbl">سعر غرام عيار 21</label><input id="p24" inputmode="decimal" placeholder="0"><i>درهم</i></div>
+<div class="f"><label class="lbl" for="w">الوزن</label><input id="w" inputmode="decimal" placeholder="0"><i>غرام</i></div>
+<div class="f"><label class="lbl" for="tax">الضريبة</label><input id="tax" inputmode="decimal" value="5"><i>%</i></div>
+</div>
+<div class="sep"></div>
+<div class="link">
+<div class="f" id="fm"><label class="lbl" for="mk">مصنعية الغرام</label><input id="mk" inputmode="decimal" placeholder="0"><i>درهم</i></div>
+<div class="swap" aria-hidden="true">⇄</div>
+<div class="f" id="ff"><label class="lbl" for="fin">السعر النهائي من التاجر</label><input id="fin" inputmode="decimal" placeholder="0"><i>درهم</i></div>
+</div>
+</div>
+
+<style>
+.res{text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.badge{padding:6px 14px;border-radius:999px;font-weight:700;font-size:16px;background:rgba(0,0,0,.3);border:1px solid currentColor}
+.big{font-size:12px;color:var(--mute);text-align:start;line-height:1.2}.big b{display:block;font-size:clamp(22px,6.5vw,28px);line-height:1.1;color:var(--lite)}
+.scale{position:relative;height:10px;border-radius:99px;display:flex;overflow:hidden;margin:10px 0 2px;direction:ltr}
+.scale span{height:100%}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--mute);direction:ltr}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ptr{position:absolute;top:-7px;width:4px;height:24px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #241805;transition:left .3s}
+.wrap{position:relative;direction:ltr}
+.zones{display:flex;justify-content:space-between;font-size:13px;margin-top:2px;direction:ltr}
+.rows{margin-top:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rows div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:rgba(0,0,0,.25);font-size:12px;color:var(--mute)}.rows b{font-size:14px;color:var(--lite)}
+.rows div:last-child{background:rgba(226,189,106,.18);color:var(--gold)}.rows div:last-child b{color:var(--gold);font-size:15px}
+
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+</style>
+<div class="card res" aria-live="polite">
+<div class="top"><div class="big"><b id="mpg">—</b>مصنعية الغرام</div><div class="badge" id="badge" style="color:var(--mute)">أدخل الأرقام</div></div>
+<div><div class="wrap">
+<div class="scale"><span style="width:33.3%;background:var(--good)"></span><span style="width:25%;background:var(--ok)"></span><span style="width:16.7%;background:var(--high)"></span><span style="width:25%;background:var(--bad)"></span></div>
+<div class="ptr" id="ptr" style="left:-10px"></div>
+</div>
+<div class="ticks"><span style="left:0">0</span><span style="left:33.3%">20</span><span style="left:58.3%">35</span><span style="left:75%">45</span><span style="left:100%">60+</span></div></div>
+<div class="rows">
+<div><span>قيمة الذهب</span><b id="rg">—</b></div>
+<div><span>المصنعية</span><b id="rm">—</b></div>
+<div><span>الضريبة</span><b id="rt">—</b></div>
+<div><span>الإجمالي</span><b id="rf">—</b></div>
+</div>
+</div>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:rgba(10,7,2,.7);display:none;z-index:5}
+.sheet.on{display:block}
+.panel{position:absolute;inset:6px 6px auto;max-height:calc(100dvh - 12px);overflow:auto;background:#241805;border:1px solid var(--line);border-radius:16px;padding:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ph h2{margin:0;font-size:18px;color:var(--gold)}
+.ph button,.it button{height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--lite);cursor:pointer;font-size:14px}
+.it{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);margin-bottom:6px}
+.it .tx{flex:1;cursor:pointer}
+.it .tx b{display:block;color:var(--lite)}
+.it .tx small{color:var(--mute);font-size:13px}
+.it .del{color:#f3a3b0;border-color:#9b2c40}
+.empty{color:var(--mute);text-align:center;padding:20px}
+</style>
+<div class="sheet" id="sheet"><div class="panel"><div class="ph"><h2>السجل</h2><button type="button" id="cls">إغلاق</button></div><div id="list"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const K=[24,22,21,18];
+let kar=21,last='mk';
+const $=i=>document.getElementById(i);
+const n=v=>{v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');const x=parseFloat(v);return isFinite(x)?x:NaN};
+const fm=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=x=>Math.round(x*100)/100;
+$('kar').innerHTML=K.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kar}"><b>عيار ${k}</b></button>`).join('');
+$('kar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kar=+b.dataset.k;
+document.querySelectorAll('#kar button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+function rate(m){
+if(m<0)return['أقل من قيمة الذهب! راجع الأرقام','var(--bad)'];
+if(m<20)return['جيد','var(--good)'];
+if(m<35)return['مقبول','var(--ok)'];
+if(m<=45)return['غالي','var(--high)'];
+return['غالي جداً، لا تشتري','var(--bad)'];
+}
+function calc(){
+const p=n($('p24').value),w=n($('w').value),t=(n($('tax').value)||0)/100;
+const pk=p;$('plbl').textContent='سعر غرام عيار '+kar;
+$('fm').classList.toggle('on',last==='mk');$('ff').classList.toggle('on',last==='fin');
+if(!(p>0&&w>0)){show(null);return}
+const gold=pk*w;let mpg,fin;
+if(last==='fin'){fin=n($('fin').value);if(!isFinite(fin)){show(null);return}mpg=(fin/(1+t)-gold)/w;$('mk').value=r2(mpg)}
+else{mpg=n($('mk').value);if(!isFinite(mpg))mpg=0;fin=(gold+mpg*w)*(1+t);$('fin').value=r2(fin)}
+show({gold,mk:mpg*w,tax:(gold+mpg*w)*t,fin,mpg});
+}
+function show(r){
+if(!r){$('badge').textContent='أدخل الأرقام';$('badge').style.color='var(--mute)';['mpg','rg','rm','rt','rf'].forEach(i=>$(i).textContent='—');$('ptr').style.left='-10px';return}
+const [txt,c]=rate(r.mpg);$('badge').textContent=txt;$('badge').style.color=c;
+$('mpg').textContent=fm(r.mpg)+' درهم';$('mpg').dir='rtl';
+$('rg').textContent=fm(r.gold);$('rm').textContent=fm(r.mk);$('rt').textContent=fm(r.tax);$('rf').textContent=fm(r.fin);
+$('ptr').style.left=`calc(${Math.max(0,Math.min(60,r.mpg))/60*100}% - 2px)`;
+}
+['p24','w','tax'].forEach(i=>$(i).addEventListener('input',calc));
+$('mk').addEventListener('input',()=>{last='mk';calc()});
+$('fin').addEventListener('input',()=>{last='fin';calc()});
+document.addEventListener('focusin',()=>{for(const d of[60,250,500])setTimeout(()=>{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0},d)});
+calc();
+
+const LS='goldcalc-draft',LH='goldcalc-hist';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IDS=['nm','p24','w','tax','mk','fin'];
+let db=null,uid=null,hist=ls.get(LH)||[],dbT=0;
+function state(){const s={kar,last,ts:Date.now()};IDS.forEach(i=>s[i]=$(i).value);return s}
+function apply(s){if(!s)return;kar=+s.kar||21;last=s.last||'mk';IDS.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});
+document.querySelectorAll('#kar button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===kar));calc()}
+function persist(){const s=state();ls.set(LS,s);clearTimeout(dbT);if(db&&uid)dbT=setTimeout(()=>db.collection('data/users/'+uid).doc('draft').set(s).catch(()=>{}),700)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function renderHist(){$('hc').textContent=hist.length;
+$('list').innerHTML=hist.length?hist.map((x,i)=>`<div class="it"><div class="tx" data-i="${i}"><b>${esc(x.nm||'بدون اسم')} · عيار ${esc(x.kar)}</b><small>${esc(x.w)} غ · مصنعية ${esc(fm(+x.mpg))} · إجمالي ${esc(fm(+x.tot))} · ${esc(new Date(x.ts).toLocaleDateString('ar-AE'))}</small></div><button type="button" class="del" data-d="${i}">حذف</button></div>`).join(''):'<div class="empty">ما في حسبات محفوظة</div>'}
+function saveHist(){ls.set(LH,hist);renderHist();if(db&&uid)db.collection('data/users/'+uid).doc('history').set({items:hist}).catch(()=>{})}
+$('save').addEventListener('click',()=>{const p=n($('p24').value),w=n($('w').value);
+if(!(p>0&&w>0)||!isFinite(n($('fin').value))){toast('كمّل الأرقام أول');return}
+const s=state();hist.unshift({...s,mpg:n($('mk').value),tot:n($('fin').value)});hist=hist.slice(0,200);saveHist();toast('انحفظت')});
+$('clr').addEventListener('click',()=>{IDS.forEach(i=>$(i).value='');$('tax').value='5';last='mk';calc();persist();toast('انمسحت البيانات')});
+$('hist').addEventListener('click',()=>{renderHist();$('sheet').classList.add('on')});
+$('cls').addEventListener('click',()=>$('sheet').classList.remove('on'));
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
+$('list').addEventListener('click',e=>{const d=e.target.closest('[data-d]'),t=e.target.closest('[data-i]');
+if(d){hist.splice(+d.dataset.d,1);saveHist()}else if(t){apply(hist[+t.dataset.i]);persist();$('sheet').classList.remove('on')}});
+addEventListener('input',persist);$('kar').addEventListener('click',persist);
+apply(ls.get(LS));renderHist();
+(async()=>{try{const c=window.claude;if(!c?.use)return;const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;
+const id=await u.id();if(!id)return;db=d;uid=id;const col=db.collection('data/users/'+uid);
+const [ds,hs]=await Promise.all([col.doc('draft').get(),col.doc('history').get()]);
+const loc=ls.get(LS);if(ds.exists&&!ds.metadata?.fromCache){const r=ds.data();if(!loc||(r.ts||0)>(loc.ts||0)){apply(r);ls.set(LS,r)}}
+if(hs.exists&&!hs.metadata?.fromCache){const r=hs.data().items||[];const seen=new Set(r.map(x=>x.ts));hist=[...r,...hist.filter(x=>!seen.has(x.ts))].sort((a,b)=>b.ts-a.ts).slice(0,200);ls.set(LH,hist);renderHist();if(hist.length!==r.length)saveHist()}
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
