@@ -196,6 +196,20 @@ if(hs.exists&&!hs.metadata?.fromCache){const r=hs.data().items||[];const seen=ne
 }catch(e){}})();
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+const had=!!navigator.serviceWorker.controller;let done=false;
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+const chk=()=>reg.update().catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});
+setInterval(chk,60000);
+}).catch(()=>{});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+}
+// إذا رجع للتطبيق وفي نسخة أحدث على السيرفر، يحدّث الصفحة
+{let ver=null;const get=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null);
+get().then(v=>ver=v);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')get().then(v=>{if(v&&ver&&v.trim()!==ver.trim())location.reload();else if(v)ver=v})});}
+</script>
 </body>
 </html>
